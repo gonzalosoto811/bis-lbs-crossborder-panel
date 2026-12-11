@@ -154,6 +154,12 @@ The extraction pass reads the full 83 MB zip and takes a few minutes. The finali
 
 Consolidated banking statistics (nationality) layer, global liquidity indicators, and policy and macro covariates.
 
-## Terms of use
+## Attribution, terms of use and disclaimer
 
-The underlying data are published by the Bank for International Settlements. Check the BIS terms of use before redistributing raw or derived data.
+**Source.** The data in this project are derived from the Locational Banking Statistics of the Bank for International Settlements (BIS), published through the BIS Data Portal. Source: Bank for International Settlements.
+
+**Terms of use.** The BIS statistics are subject to the [BIS terms of permitted use](https://data.bis.org/help/legal). Anyone reusing this derived data must cite the BIS as the source of the statistics, must not imply endorsement by or affiliation with the BIS, and must not charge additional fees for the BIS statistics themselves. The BIS may change its terms at any time, and users are responsible for checking the current version.
+
+**Independent derivative work.** This is an independent research dataset. It was not produced, reviewed or endorsed by the BIS. Filtering, merging, flags, flow tiers and derived variables (for example `flow_rate`, `wedge_log` and `core_panel`) are the author's constructions and are not BIS statistics. Values may differ from official BIS series because of the processing described above.
+
+**No warranty.** The data and code are provided as is, without warranty of any kind. The BIS does not guarantee the accuracy, completeness or fitness for any purpose of its statistics, and the author gives no such guarantee for the derived panel either. Nothing here is investment advice. Verify against the official BIS Data Portal before relying on any figure.
