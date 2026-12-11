@@ -10,6 +10,83 @@ A bilateral, quarterly panel of cross-border bank claims and liabilities built f
 > [!NOTE]
 > This repository contains the build code and the audit. The data files (parquet) and the raw BIS zip are not stored here because of size. Run the build below against the BIS bulk download to regenerate the panel.
 
+## Summary in charts
+
+All charts use figures from the audit tables below. Charts marked v1 or v2 refer to the extraction version described in the test log.
+
+### What the panel contains
+
+1.99 million stock and flow records across 23,410 series. Sector A (all sectors) and sector N (non-banks) carry most of the data. Sector B (banks) is sparse.
+
+```mermaid
+pie showData title Records by counterparty sector (v2, claims + liabilities)
+    "A: all sectors" : 1015477
+    "N: non-banks" : 883991
+    "B: banks" : 91880
+```
+
+### Reporting countries over time
+
+The number of reporting countries (aggregate 5A excluded) grew from 15 in 1977 to 47 by 2016. Curacao left after 2017-Q2 and Russia after 2021-Q4. Entry is staggered, so raw growth in observations partly reflects new reporters joining. Values are counts at the end of each listed year; x-axis years are not evenly spaced.
+
+```mermaid
+xychart-beta
+    title "Active reporting countries (excluding 5A)"
+    x-axis ["1977", "1983", "1997", "2000", "2001", "2002", "2003", "2005", "2007", "2008", "2009", "2010", "2015", "2016", "2017", "2022"]
+    y-axis "Countries" 0 --> 50
+    line [15, 23, 25, 27, 31, 35, 38, 39, 40, 41, 42, 44, 46, 47, 47, 46]
+```
+
+### Share of observations from core reporters
+
+The 23 core reporters supplied about 80% of stock observations through the 1990s but only about 60% since 2010. Use the `core_panel` flag for time-series work.
+
+```mermaid
+xychart-beta
+    title "Core reporters, share of stock observations (%)"
+    x-axis ["1970s", "1980s", "1990s", "2000s", "2010s", "2020s"]
+    y-axis "Share (%)" 0 --> 100
+    bar [78, 81, 82, 66, 60, 60]
+```
+
+### Effect of fixing the duplicate keys
+
+Filtering on `L_CURR_TYPE = A` removed 82,859 duplicated key groups. After the fix, sectors B plus N add up to sector A far more often.
+
+```mermaid
+xychart-beta
+    title "Sector A vs B+N: share of rows that add up (%)"
+    x-axis ["v1 within 1%", "v2 within 1%", "v1 within 5%", "v2 within 5%"]
+    y-axis "Share of rows (%)" 0 --> 100
+    bar [66.3, 82.8, 69.9, 92.8]
+```
+
+### Flow reliability
+
+In the core panel, 69.7% of flows sit in tiers A and B (lagged stock of at least USD 10 million), and extreme flows are 3.53% of those with a flow.
+
+```mermaid
+pie showData title Core panel: flow tier shares (%)
+    "A: lag stock >= 100m" : 45.2
+    "B: 10-100m" : 24.5
+    "C: 1-10m" : 21.0
+    "D: under 1m or no lag" : 9.0
+    "No flow" : 0.2
+```
+
+Raising the lagged-stock threshold lowers the share of flows for which a rate can be computed but also lowers the share of extreme rates. This is why the panel uses tiers instead of a single cutoff.
+
+```mermaid
+xychart-beta
+    title "Usable flow rates and extreme share by lag threshold (%)"
+    x-axis ["USD 1m", "USD 10m", "USD 50m", "USD 100m", "USD 500m"]
+    y-axis "Share (%)" 0 --> 100
+    bar [89.7, 69.9, 54.0, 47.0, 30.8]
+    line [3.73, 2.36, 1.51, 1.20, 0.55]
+```
+
+Bars show the share of flow observations with a lagged stock at or above the threshold. The line shows the share of those with an absolute flow rate above 100%.
+
 ## Source and provenance
 
 | Item | Value |
