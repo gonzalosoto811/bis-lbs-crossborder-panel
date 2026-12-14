@@ -87,6 +87,12 @@ xychart-beta
 
 Bars show the share of flow observations with a lagged stock at or above the threshold. The line shows the share of those with an absolute flow rate above 100%.
 
+## How to cite
+
+Hernandez Soto, G. (2026). Cross-Border Banking Panel from the BIS Locational Banking Statistics [Data set]. Harvard Dataverse. https://doi.org/10.7910/DVN/2EG8SW
+
+ORCID https://orcid.org/0000-0002-8718-2649
+
 ## Source and provenance
 
 | Item | Value |

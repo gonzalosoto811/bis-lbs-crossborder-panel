@@ -8,7 +8,7 @@ The paper uses the BIS Locational Banking Statistics (dataset WS_LBS_D_PUB), pub
 
 ## What is public
 
-This repository contains the code that builds the bilateral, quarterly panel of cross-border bank claims and liabilities from the BIS bulk download, together with the schema, the observation flags and the audit of the build. Running `build_v2.py` and `finalize_v2.py` on the BIS bulk download regenerates the panel. The final panel (parquet), its dictionary and the reporter list are in the `data` folder, with SHA-256 checksums. The raw BIS download is not stored in the repository because of its size.
+This repository contains the code that builds the bilateral, quarterly panel of cross-border bank claims and liabilities from the BIS bulk download, together with the schema, the observation flags and the audit of the build. Running `build_v2.py` and `finalize_v2.py` on the BIS bulk download regenerates the panel. The final panel (parquet), its dictionary and the reporter list are in the `data` folder, with SHA-256 checksums. The same files are archived at Harvard Dataverse (https://doi.org/10.7910/DVN/2EG8SW). The raw BIS download is not stored in the repository because of its size.
 
 ## Disclaimer
 
