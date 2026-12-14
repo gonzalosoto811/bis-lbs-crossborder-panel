@@ -1,0 +1,21 @@
+column,description
+rep,Reporting country (BIS code); digit-leading codes are aggregates
+cp,Counterparty country (BIS code); digit-leading codes are aggregates
+pos,"C = claims, L = liabilities (cross-border, all instruments, all currencies)"
+sector,"Counterparty sector: A all, B banks, N non-banks"
+quarter,"Quarter, e.g. 2025-Q4"
+t,Quarter index = year*4 + quarter number
+stock,"Amounts outstanding, USD millions, end of period"
+flow,"BIS exchange-rate- and break-adjusted change, USD millions"
+status,"BIS observation status (A normal, B break)"
+pre_break,BIS pre-break observation for break quarters
+is_break,True if status is B
+lag_stock,"Previous-quarter stock if consecutive quarter, else missing"
+flow_rate,flow / lag_stock
+flow_flag,First-pass flow flag from build_v2 (superseded by flow_tier)
+flow_tier,"Reliability tier by lagged stock: A>=100m, B 10-100m, C 1-10m, D <1m or no lag, none = no flow"
+flow_extreme,|flow_rate|>1 with lag_stock>=1m
+rep_aggregate,Reporter code starts with a digit (aggregate)
+cp_aggregate,Counterparty code starts with a digit (aggregate)
+core_reporter,"Reporter present from 1983-Q4 to last quarter, not an aggregate"
+core_panel,"Core reporter, non-aggregate rep and cp, quarter>=1983-Q4"

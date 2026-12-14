@@ -8,7 +8,7 @@
 A bilateral, quarterly panel of cross-border bank claims and liabilities built from the BIS Locational Banking Statistics (LBS) bulk download. The design priority is **reliability first, coverage second**: nothing is imputed, nothing is silently dropped, and every questionable observation carries a flag so users can choose their own cut.
 
 > [!NOTE]
-> This repository contains the build code and the audit. The data files (parquet) and the raw BIS zip are not stored here because of size. Run the build below against the BIS bulk download to regenerate the panel.
+> This repository contains the build code, the audit and the final panel in the `data` folder (parquet, with its dictionary and reporter list). The raw BIS zip is not stored here because of its size. Run the build below against the BIS bulk download to regenerate the panel.
 
 ## Summary in charts
 
