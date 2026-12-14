@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below and cite the Bank for International Settlements as the source of the underlying statistics."
+type: dataset
+title: "Cross-Border Banking Panel from the BIS Locational Banking Statistics"
+version: "2.0"
+date-released: 2026-12-14
+authors:
+  - family-names: "Hernandez Soto"
+    given-names: "Gonzalo"
+    orcid: "https://orcid.org/0000-0002-8718-2649"
+repository-code: "https://github.com/gonzalosoto811/bis-lbs-crossborder-panel"
+keywords:
+  - cross-border banking
+  - BIS Locational Banking Statistics
+  - bilateral panel
